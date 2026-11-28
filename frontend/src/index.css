@@ -1,0 +1,388 @@
+/* ============================================================
+   TADHAI DESIGN SYSTEM
+   Theme: Nepali highway travel — mountain-night indigo, marigold
+   ticket accents, and a physical "ticket stub" motif carried
+   through cards. Mono type is used for anything numeric (prices,
+   times, seat numbers) to read like a printed ticket.
+   ============================================================ */
+
+:root {
+  /* Color */
+  --midnight: #161a3d;
+  --midnight-2: #232a6b;
+  --midnight-3: #2f3785;
+  --marigold: #f5a623;
+  --marigold-dark: #db8f14;
+  --marigold-light: #fdf1da;
+  --sindoor: #d6473f;
+  --sindoor-light: #fbe7e5;
+  --leaf: #2f9e5b;
+  --leaf-light: #e4f6ec;
+  --mist: #f3f5f9;
+  --paper: #ffffff;
+  --ink: #171933;
+  --slate: #5b6178;
+  --slate-light: #8b90a3;
+  --line: #e3e6ef;
+  --line-strong: #c9cddc;
+
+  /* Type */
+  --font-display: 'Space Grotesk', 'Segoe UI', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+
+  /* Shape / elevation */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --shadow-sm: 0 1px 2px rgba(22, 26, 61, 0.06), 0 1px 1px rgba(22, 26, 61, 0.04);
+  --shadow-md: 0 8px 24px rgba(22, 26, 61, 0.10), 0 2px 6px rgba(22, 26, 61, 0.06);
+  --shadow-lg: 0 20px 50px rgba(22, 26, 61, 0.18);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--mist);
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+input, select, button, textarea {
+  font-family: inherit;
+}
+
+a {
+  color: var(--midnight-2);
+  text-decoration: none;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+::selection {
+  background: var(--marigold);
+  color: var(--midnight);
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Layout ---------- */
+.container {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.7rem 1.4rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease, border-color 0.12s ease, opacity 0.12s ease;
+  text-decoration: none;
+  line-height: 1.2;
+}
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible {
+  outline: 2px solid var(--midnight-3);
+  outline-offset: 2px;
+}
+.btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+.btn-primary {
+  background: var(--marigold);
+  color: var(--midnight);
+  box-shadow: var(--shadow-sm);
+}
+.btn-primary:hover:not(:disabled) { background: var(--marigold-dark); box-shadow: var(--shadow-md); }
+
+.btn-dark {
+  background: var(--midnight);
+  color: #fff;
+}
+.btn-dark:hover:not(:disabled) { background: var(--midnight-2); }
+
+.btn-outline {
+  background: transparent;
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+.btn-outline:hover:not(:disabled) { border-color: var(--midnight); background: var(--mist); }
+
+.btn-danger {
+  background: var(--sindoor);
+  color: #fff;
+}
+.btn-danger:hover:not(:disabled) { background: #b83a33; }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--slate);
+}
+.btn-ghost:hover:not(:disabled) { color: var(--ink); background: var(--mist); }
+
+.btn-sm { padding: 0.45rem 0.9rem; font-size: 0.82rem; }
+.btn-block { width: 100%; }
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+.card-pad { padding: 1.5rem; }
+
+/* Signature component: the "ticket stub" — a perforated divider between
+   route/trip info and price/action, echoing a physical bus ticket. */
+.ticket {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  overflow: hidden;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+.ticket:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+
+.ticket-body {
+  flex: 1;
+  padding: 1.25rem 1.4rem;
+  min-width: 0;
+}
+
+.ticket-stub {
+  position: relative;
+  width: 170px;
+  flex-shrink: 0;
+  padding: 1.25rem 1.1rem;
+  background: var(--midnight);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.15rem;
+}
+
+/* Perforation: dashed line + punch-hole notches top & bottom */
+.ticket-stub::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  border-left: 2px dashed rgba(255, 255, 255, 0.35);
+}
+.ticket-stub::after {
+  content: '';
+  position: absolute;
+  left: -9px;
+  top: -9px;
+  width: 18px;
+  height: 18px;
+  background: var(--mist);
+  border-radius: 50%;
+  box-shadow: 0 calc(100% + 18px) 0 0 var(--mist);
+}
+
+@media (max-width: 640px) {
+  .ticket { flex-direction: column; }
+  .ticket-stub { width: 100%; flex-direction: row; justify-content: space-between; padding: 0.9rem 1.4rem; }
+  .ticket-stub::before { display: none; }
+  .ticket-stub::after { display: none; }
+}
+
+/* ---------- Badges / status pills ---------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.badge-marigold { background: var(--marigold-light); color: var(--marigold-dark); }
+.badge-leaf { background: var(--leaf-light); color: var(--leaf); }
+.badge-sindoor { background: var(--sindoor-light); color: var(--sindoor); }
+.badge-slate { background: var(--mist); color: var(--slate); border: 1px solid var(--line); }
+.badge-dark { background: var(--midnight); color: #fff; }
+
+/* ---------- Forms ---------- */
+.field { margin-bottom: 1.1rem; }
+.label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--slate);
+  margin-bottom: 0.4rem;
+}
+.input, select.input, textarea.input {
+  width: 100%;
+  font-size: 0.95rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  color: var(--ink);
+  transition: border-color 0.12s ease, box-shadow 0.12s ease;
+}
+.input:focus, select.input:focus, textarea.input:focus {
+  outline: none;
+  border-color: var(--midnight-3);
+  box-shadow: 0 0 0 3px rgba(47, 55, 133, 0.14);
+}
+.input::placeholder { color: var(--slate-light); }
+
+/* ---------- Alerts ---------- */
+.alert {
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 1rem;
+  font-size: 0.9rem;
+  border: 1px solid transparent;
+}
+.alert-error { background: var(--sindoor-light); color: #8f2e28; border-color: #f3c6c3; }
+.alert-success { background: var(--leaf-light); color: #1f7a44; border-color: #bfe8cf; }
+.alert-info { background: var(--mist); color: var(--slate); border-color: var(--line); }
+
+/* ---------- Misc utility ---------- */
+.mono { font-family: var(--font-mono); }
+.text-slate { color: var(--slate); }
+.text-sindoor { color: var(--sindoor); }
+.text-leaf { color: var(--leaf); }
+.divider { border: none; border-top: 1px solid var(--line); margin: 1.25rem 0; }
+
+.skeleton {
+  background: linear-gradient(90deg, var(--line) 25%, #eef0f6 37%, var(--line) 63%);
+  background-size: 400% 100%;
+  animation: shimmer 1.4s ease infinite;
+  border-radius: var(--radius-sm);
+}
+@keyframes shimmer {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0 50%; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in-up { animation: fadeInUp 0.5s ease both; }
+
+table.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+table.data-table th {
+  text-align: left;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--slate);
+  padding: 0.6rem 0.85rem;
+  border-bottom: 1px solid var(--line-strong);
+}
+table.data-table td {
+  padding: 0.75rem 0.85rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+table.data-table tr:hover td { background: var(--mist); }
+
+/* ============================================================
+
+/* ============================================================
+   STATIC UI UTILITIES
+   Kept intentionally plain: no scroll animation, no gradient
+   drift, no cursor effects. Just the functional bits — dropdown
+   panels, seat hover state, and a flat dashboard header.
+   ============================================================ */
+
+.autocomplete-panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-md);
+  z-index: 50;
+  overflow: hidden;
+}
+.autocomplete-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.6rem 0.85rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+.autocomplete-item:hover, .autocomplete-item.active {
+  background: var(--mist);
+}
+
+/* Seat map — simple hover state, no motion */
+.seat-btn {
+  transition: border-color 0.12s ease, background-color 0.12s ease;
+}
+.seat-btn:not(:disabled):hover {
+  border-color: var(--marigold) !important;
+}
+
+/* Flat dashboard header banner */
+.dash-header {
+  background: var(--midnight);
+  color: #fff;
+  padding: 2.25rem 0 2rem;
+}
+
+.stat-number {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
